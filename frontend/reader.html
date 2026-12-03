@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading — BookNook</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- epub.js needs JSZip to unpack the .epub archive -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+</head>
+<body class="reader">
+  <header class="reader-bar">
+    <button id="close-btn" class="icon-btn" type="button" aria-label="Close book" title="Close book">✕</button>
+    <button id="panel-toggle" class="ghost" type="button" title="Contents">☰<span class="label"> Contents</span></button>
+    <strong id="book-title" class="title"></strong>
+    <div class="hl-wrap">
+      <button id="highlight-btn" class="ghost" type="button" aria-haspopup="true" aria-expanded="false"
+              title="Select text in the book, then pick a colour">🖍<span class="label"> Highlight</span></button>
+      <div id="hl-menu" class="hl-menu" role="menu" hidden>
+        <p id="hl-hint" class="hl-hint" hidden>Select some text in the book first.</p>
+        <div id="hl-colors" class="hl-colors">
+          <button data-color="yellow" role="menuitem" aria-label="Yellow highlight"></button>
+          <button data-color="green" role="menuitem" aria-label="Green highlight"></button>
+          <button data-color="blue" role="menuitem" aria-label="Blue highlight"></button>
+          <button data-color="pink" role="menuitem" aria-label="Pink highlight"></button>
+        </div>
+        <button id="hl-remove" class="hl-remove" type="button" hidden>Remove highlight</button>
+      </div>
+    </div>
+    <button id="bookmark-btn" class="ghost" type="button" aria-pressed="false" title="Bookmark this page">☆<span class="label"> Bookmark</span></button>
+  </header>
+  <div class="page-bar">
+    <span id="page-loading" class="page-indicator">Counting pages…</span>
+    <div id="page-jump" class="page-jump" hidden>
+      <input id="page-slider" type="range" min="1" value="1" aria-label="Drag to a page">
+      <label class="page-indicator">
+        <input id="page-input" type="number" min="1" value="1" inputmode="numeric" aria-label="Go to page">
+        / <span id="page-total">–</span>
+      </label>
+    </div>
+  </div>
+
+  <main class="stage">
+    <aside id="panel" class="panel" hidden>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-pane="toc">Chapters</button>
+        <button class="tab" data-pane="bookmarks">Bookmarks</button>
+        <button class="tab" data-pane="highlights">Highlights</button>
+      </div>
+      <ol id="toc" class="pane"></ol>
+      <ul id="bookmarks" class="pane" hidden></ul>
+      <ul id="highlights" class="pane" hidden></ul>
+    </aside>
+    <button id="prev" class="nav prev" aria-label="Previous page">‹</button>
+    <div id="viewer" class="viewer"></div>
+    <button id="next" class="nav next" aria-label="Next page">›</button>
+  </main>
+
+  <script type="module" src="/js/reader.js"></script>
+</body>
+</html>

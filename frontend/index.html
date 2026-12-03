@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookNook — my library</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">BookNook</a>
+    <form id="search-form" class="search" role="search">
+      <input id="q" type="search" placeholder="Search title, author, genre or character…" autocomplete="off" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+    <button id="plot-toggle" class="ghost" type="button">Can't find it? Describe the plot</button>
+  </header>
+
+  <section id="plot-panel" class="plot-panel" hidden>
+    <form id="plot-form">
+      <label for="plot">What do you remember about the story?</label>
+      <textarea id="plot" rows="3" minlength="10" placeholder="e.g. A woman marries a rich widower and moves to his estate, where everyone still talks about his dead first wife…"></textarea>
+      <button type="submit">Find the book</button>
+    </form>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-by="genre" role="tab">Genres</button>
+        <button class="tab" data-by="author" role="tab">Authors</button>
+      </div>
+      <ul id="folders" class="folders"></ul>
+      <p id="status" class="status"></p>
+      <button id="rescan" class="ghost small" type="button">Rescan folder</button>
+    </aside>
+
+    <section class="content">
+      <h1 id="heading">All books</h1>
+      <p id="subheading" class="muted"></p>
+      <div id="grid" class="grid"></div>
+      <div id="elsewhere"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/library.js"></script>
+</body>
+</html>
